@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bgqot458f458q"]
+
+[ext_resource type="Script" uid="uid://bguc5vgf2mdbb" path="res://arena.gd" id="1_ubfh8"]
+[ext_resource type="PackedScene" uid="uid://b3hmvw8tpflj5" path="res://room_1.tscn" id="2_444vf"]
+
+[node name="RoomSpawner" type="Node2D"]
+script = ExtResource("1_ubfh8")
+room = ExtResource("2_444vf")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.04, 0.04)

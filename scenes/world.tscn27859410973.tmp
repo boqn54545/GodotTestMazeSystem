@@ -1,0 +1,151 @@
+[gd_scene load_steps=17 format=4 uid="uid://bpqygm6iiwlky"]
+
+[ext_resource type="Texture2D" uid="uid://j2cd6cronuv5" path="res://images/sheetTry.png" id="1_i7141"]
+[ext_resource type="Texture2D" uid="uid://cfiu1ppfswhj3" path="res://images/sheetTry2.png" id="2_4mrxx"]
+[ext_resource type="PackedScene" uid="uid://b7v23esh043qm" path="res://scenes/player.tscn" id="3_7r4gi"]
+[ext_resource type="Script" uid="uid://wvr1pscjgyum" path="res://scripts/MPlayer.gd" id="4_w7kh3"]
+[ext_resource type="Script" uid="uid://bh3e4tt5ags5w" path="res://scripts/player.gd" id="5_e3hyu"]
+[ext_resource type="PackedScene" uid="uid://cy556l85egpvs" path="res://scenes/interactable_object.tscn" id="6_qfnet"]
+[ext_resource type="Script" uid="uid://cj58gv2alitf" path="res://scenes/control.gd" id="7_i7141"]
+[ext_resource type="Texture2D" uid="uid://d4fhsmf87fa0t" path="res://images/sword.png" id="8_w7kh3"]
+[ext_resource type="Texture2D" uid="uid://c5ra2twcrygm6" path="res://images/spear.png" id="9_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://cxotvfe7d27fq" path="res://images/hand.png" id="10_q5onr"]
+[ext_resource type="PackedScene" uid="uid://ca2686757xgac" path="res://scenes/door_interactable.tscn" id="11_e3hyu"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aqk2v"]
+texture = ExtResource("1_i7141")
+2:0/size_in_atlas = Vector2i(2, 2)
+2:0/0 = 0
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_036b0"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_aqk2v")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dwbse"]
+texture = ExtResource("2_4mrxx")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/size_in_atlas = Vector2i(2, 2)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_pkg7o"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_dwbse")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_036b0"]
+size = Vector2(112, 116)
+
+[node name="World" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAEAAAACAAAAAAABAAEAAAACAAAAAAACAAEAAAACAAAAAAADAAEAAAACAAAAAAAEAAEAAAACAAAAAAAFAAEAAAACAAAAAAAGAAEAAAACAAAAAAAHAAEAAAACAAAAAAAIAAEAAAACAAAAAAAJAAEAAAACAAAAAAABAAIAAAAAAAAAAAABAAMAAAACAAAAAAABAAQAAAAAAAAAAAABAAUAAAACAAAAAAABAAYAAAAAAAAAAAABAAcAAAACAAAAAAADAAIAAAAAAAAAAAADAAMAAAACAAAAAAADAAQAAAAAAAAAAAADAAUAAAACAAAAAAADAAYAAAAAAAAAAAADAAcAAAACAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAACAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAACAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAACAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAACAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAACAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAACAAAAAAAHAAgAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAACAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAACAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAACAAAAAAAJAAgAAAAAAAAAAAAKAAMAAAACAAAAAAAIAAMAAAACAAAAAAAGAAMAAAACAAAAAAAEAAMAAAACAAAAAAACAAMAAAACAAAAAAAAAAMAAAACAAAAAAAAAAUAAAACAAAAAAACAAUAAAACAAAAAAAEAAUAAAACAAAAAAAGAAUAAAACAAAAAAAIAAUAAAACAAAAAAAKAAUAAAACAAAAAAALAAUAAAACAAAAAAAKAAcAAAACAAAAAAAIAAcAAAACAAAAAAAGAAcAAAACAAAAAAAEAAcAAAACAAAAAAACAAcAAAACAAAAAAAAAAcAAAACAAAAAAALAAEAAAACAAAAAAALAAIAAAAAAAAAAAALAAMAAAACAAAAAAALAAQAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAACAAAAAAALAAgAAAAAAAAAAAAKAAgAAAACAAAAAAAIAAgAAAACAAAAAAAGAAgAAAACAAAAAAAAAAYAAAACAAAAAAACAAYAAAACAAAAAAAEAAYAAAACAAAAAAAGAAYAAAACAAAAAAAIAAYAAAACAAAAAAAKAAYAAAACAAAAAAAKAAQAAAACAAAAAAAIAAQAAAACAAAAAAAGAAQAAAACAAAAAAAEAAQAAAACAAAAAAACAAQAAAACAAAAAAAAAAQAAAACAAAAAAAAAAIAAAACAAAAAAACAAIAAAACAAAAAAAEAAIAAAACAAAAAAAGAAIAAAACAAAAAAAKAAIAAAACAAAAAAAKAAEAAAACAAAAAAAIAAIAAAACAAAAAAAMAAEAAAACAAAAAAAMAAIAAAACAAAAAAAMAAMAAAACAAAAAAAMAAQAAAACAAAAAAAMAAUAAAACAAAAAAAMAAYAAAACAAAAAAAMAAcAAAACAAAAAAAMAAgAAAACAAAAAAAMAAkAAAACAAAAAAAAAAAAAAACAAAAAAABAAAAAAACAAAAAAACAAAAAAACAAAAAAADAAAAAAACAAAAAAAEAAAAAAACAAAAAAAFAAAAAAACAAAAAAAGAAAAAAACAAAAAAAHAAAAAAACAAAAAAAIAAAAAAACAAAAAAAJAAAAAAACAAAAAAAKAAAAAAACAAAAAAALAAAAAAACAAAAAAAMAAAAAAACAAAAAAANAAAAAAACAAAAAAAOAAAAAAACAAAAAAAPAAAAAAACAAAAAAAQAAAAAAACAAAAAAARAAAAAAACAAAAAAASAAAAAAACAAAAAAATAAAAAAACAAAAAAAOAAEAAAACAAAAAAAOAAIAAAACAAAAAAAOAAMAAAACAAAAAAAOAAQAAAACAAAAAAAOAAUAAAACAAAAAAAOAAYAAAACAAAAAAAOAAcAAAACAAAAAAAOAAgAAAACAAAAAAAOAAkAAAACAAAAAAAPAAEAAAACAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAACAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAACAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAACAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAACAAAAAAAQAAEAAAACAAAAAAAQAAIAAAACAAAAAAAQAAMAAAACAAAAAAAQAAQAAAACAAAAAAAQAAUAAAACAAAAAAAQAAYAAAACAAAAAAAQAAcAAAACAAAAAAAQAAgAAAACAAAAAAAQAAkAAAACAAAAAAARAAEAAAACAAAAAAARAAIAAAAAAAAAAAARAAMAAAACAAAAAAARAAQAAAAAAAAAAAARAAUAAAACAAAAAAARAAYAAAAAAAAAAAARAAcAAAACAAAAAAARAAgAAAAAAAAAAAARAAkAAAACAAAAAAASAAEAAAACAAAAAAASAAIAAAACAAAAAAASAAMAAAACAAAAAAASAAQAAAACAAAAAAASAAUAAAACAAAAAAASAAYAAAACAAAAAAASAAcAAAACAAAAAAASAAgAAAACAAAAAAASAAkAAAACAAAAAAATAAEAAAACAAAAAAATAAIAAAACAAAAAAATAAMAAAACAAAAAAATAAQAAAACAAAAAAATAAUAAAACAAAAAAATAAYAAAACAAAAAAATAAcAAAACAAAAAAATAAgAAAACAAAAAAATAAkAAAACAAAAAAANAAEAAAACAAAAAAANAAIAAAAAAAAAAAANAAMAAAACAAAAAAANAAQAAAAAAAAAAAANAAUAAAACAAAAAAANAAYAAAAAAAAAAAANAAcAAAACAAAAAAANAAgAAAAAAAAAAAANAAkAAAACAAAAAAAAAAkAAAACAAAAAAAAAAgAAAACAAAAAAABAAgAAAAAAAAAAAABAAkAAAACAAAAAAACAAkAAAACAAAAAAACAAgAAAACAAAAAAADAAgAAAAAAAAAAAAEAAgAAAACAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAACAAAAAAAGAAkAAAACAAAAAAAEAAkAAAACAAAAAAADAAkAAAACAAAAAAAHAAkAAAACAAAAAAAIAAkAAAACAAAAAAAJAAkAAAACAAAAAAAKAAkAAAACAAAAAAALAAkAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_036b0")
+
+[node name="solidMapLayer" type="TileMapLayer" parent="TileMapLayer" groups=["collidable"]]
+tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAAJAAQAAAAAAAAAAAAFAAYAAAACAAAAAAAGAAYAAAACAAAAAAA=")
+tile_set = SubResource("TileSet_pkg7o")
+
+[node name="Player" parent="." instance=ExtResource("3_7r4gi")]
+visible = true
+position = Vector2(48, 80)
+scale = Vector2(0.25, 0.25)
+script = ExtResource("4_w7kh3")
+
+[node name="Area2D" parent="Player" index="1"]
+position = Vector2(0, -4)
+collision_mask = 5
+
+[node name="CollisionShape2D" parent="Player/Area2D" index="0"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_036b0")
+
+[node name="Movement" type="Node2D" parent="Player"]
+position = Vector2(-192, -320)
+scale = Vector2(4, 4)
+script = ExtResource("5_e3hyu")
+
+[node name="InteractableObject3" parent="." instance=ExtResource("6_qfnet")]
+position = Vector2(112, 273)
+currentItem = 2
+metadata/text = "Dam"
+
+[node name="Sprite2D" parent="InteractableObject3" index="0"]
+texture = ExtResource("10_q5onr")
+
+[node name="InteractableObject" parent="." instance=ExtResource("6_qfnet")]
+position = Vector2(368, 273)
+
+[node name="Sprite2D" parent="InteractableObject" index="0"]
+texture = ExtResource("8_w7kh3")
+
+[node name="InteractableObject2" parent="." instance=ExtResource("6_qfnet")]
+position = Vector2(239, 273)
+currentItem = 1
+
+[node name="Sprite2D" parent="InteractableObject2" index="0"]
+texture = ExtResource("9_e3hyu")
+
+[node name="doorInteractable" parent="." instance=ExtResource("11_e3hyu")]
+position = Vector2(368, 145)
+metadata/text = "EnterZZZZZ"
+
+[node name="Sprite2D" parent="doorInteractable" index="0"]
+modulate = Color(0, 0, 0, 1)
+scale = Vector2(0.23849264, 0.25411227)
+
+[node name="Label" parent="doorInteractable/objUi" index="1"]
+offset_left = -35.0
+offset_right = 9.0
+scale = Vector2(1.16, 1)
+horizontal_alignment = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_i7141")
+textures = Array[Texture2D]([ExtResource("8_w7kh3"), ExtResource("9_e3hyu"), ExtResource("10_q5onr")])
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = -0.07
+offset_right = 107.67
+offset_bottom = 39.565
+scale = Vector2(1, 0.8800003)
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/Control/HBoxContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/HBoxContainer/PanelContainer"]
+custom_minimum_size = Vector2(35, 35)
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/HBoxContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("10_q5onr")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/HBoxContainer"]
+layout_mode = 2
+text = "hand"
+
+[connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Player/Area2D" to="Player" method="_on_area_2d_area_exited"]
+
+[editable path="Player"]
+[editable path="InteractableObject3"]
+[editable path="InteractableObject"]
+[editable path="InteractableObject2"]
+[editable path="doorInteractable"]

@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://bkg60eg458awx"]
+
+[ext_resource type="Script" uid="uid://bry8unvlv85vo" path="res://scenes/character_body_2d.gd" id="1_s20lg"]
+[ext_resource type="Texture2D" uid="uid://kio3kuh0erue" path="res://images/icon.svg" id="2_rwbub"]
+[ext_resource type="PackedScene" uid="uid://dklcft6phx56o" path="res://scenes/health_component.tscn" id="3_t3h78"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ft05"]
+size = Vector2(25, 24.9375)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s20lg"]
+size = Vector2(24.5, 25)
+
+[node name="ArenaPlayer" type="CharacterBody2D"]
+z_index = 2
+script = ExtResource("1_s20lg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(0.1953125, 0.19921875)
+texture = ExtResource("2_rwbub")
+
+[node name="HealthComponent" parent="." instance=ExtResource("3_t3h78")]
+
+[node name="HurtBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(-0.5, 0.46875)
+shape = SubResource("RectangleShape2D_7ft05")
+
+[node name="CollisionBox" type="CollisionShape2D" parent="."]
+position = Vector2(-0.25, 0.5)
+shape = SubResource("RectangleShape2D_s20lg")

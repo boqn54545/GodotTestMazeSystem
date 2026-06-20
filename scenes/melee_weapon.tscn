@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://clf6g2ctkvd0o"]
+
+[ext_resource type="Script" uid="uid://ddbxro7fdsh8h" path="res://scripts/melee_weapon.gd" id="1_nqxus"]
+[ext_resource type="Texture2D" uid="uid://drme6cvcohplk" path="res://images/swordSprite-removebg-preview.png" id="2_jb5wq"]
+[ext_resource type="PackedScene" uid="uid://c5eym4yffu83h" path="res://scenes/damage_component.tscn" id="3_jb5wq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jb5wq"]
+radius = 13.121129
+
+[node name="meleeWeapon" type="Node2D"]
+scale = Vector2(3.6000009, 3.6000009)
+script = ExtResource("1_nqxus")
+damage = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-9.536743e-07, -1.1920929e-07)
+scale = Vector2(0.037234034, 0.03723404)
+texture = ExtResource("2_jb5wq")
+offset = Vector2(268.5715, 26.857145)
+
+[node name="damage_component" parent="." instance=ExtResource("3_jb5wq")]
+position = Vector2(13, 5.9604645e-08)
+scale = Vector2(0.77114046, 0.43779504)
+
+[node name="HitBox" type="CollisionShape2D" parent="damage_component"]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_jb5wq")
+disabled = true

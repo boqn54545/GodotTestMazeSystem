@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://cacojtmrfx6bp"]
+
+[ext_resource type="Script" uid="uid://p57o3esd0wm" path="res://scripts/spear.gd" id="1_lvqqg"]
+[ext_resource type="Texture2D" uid="uid://kio3kuh0erue" path="res://images/icon.svg" id="2_ucelj"]
+[ext_resource type="Texture2D" uid="uid://ccw1grpqewxqk" path="res://images/progressBar.png" id="3_ucelj"]
+[ext_resource type="PackedScene" uid="uid://c5eym4yffu83h" path="res://scenes/damage_component.tscn" id="4_oh22t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_he37x"]
+size = Vector2(296, 20)
+
+[node name="spear" type="Node2D"]
+z_index = 3
+scale = Vector2(0.33, 0.33)
+script = ExtResource("1_lvqqg")
+
+[node name="damage_component" parent="." instance=ExtResource("4_oh22t")]
+position = Vector2(-3, -2)
+
+[node name="HitBox" type="CollisionShape2D" parent="damage_component"]
+shape = SubResource("RectangleShape2D_he37x")
+
+[node name="spearImage" type="Sprite2D" parent="."]
+position = Vector2(-2.9999924, -1)
+scale = Vector2(2.2890625, 0.109375)
+texture = ExtResource("2_ucelj")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.4219999999999997
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="."]
+one_shot = true
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+offset_left = -100.0
+offset_top = -135.0
+offset_right = 101.0
+offset_bottom = -117.0
+value = 6.0
+nine_patch_stretch = true
+texture_progress = ExtResource("3_ucelj")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="grounded_timer_timeout"]

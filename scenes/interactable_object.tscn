@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://cy556l85egpvs"]
+
+[ext_resource type="Script" uid="uid://bube5tyre7sid" path="res://scripts/interactable_object.gd" id="1_fr06r"]
+[ext_resource type="Texture2D" uid="uid://kio3kuh0erue" path="res://images/icon.svg" id="2_gci1n"]
+[ext_resource type="Texture2D" uid="uid://diqv77010h5vk" path="res://images/pressE.png" id="3_cgf6v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74bdg"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4ynd"]
+size = Vector2(19.199997, 19.2)
+
+[node name="InteractableObject" type="Node2D"]
+position = Vector2(22, 17)
+script = ExtResource("1_fr06r")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
+scale = Vector2(0.09740013, 0.103779174)
+texture = ExtResource("2_gci1n")
+
+[node name="Area2DcollidingArea" type="Area2D" parent="."]
+
+[node name="coll" type="CollisionShape2D" parent="Area2DcollidingArea"]
+shape = SubResource("RectangleShape2D_74bdg")
+
+[node name="interactArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactArea"]
+position = Vector2(0, -1)
+scale = Vector2(5, 5)
+shape = SubResource("RectangleShape2D_e4ynd")
+
+[node name="objUi" type="Node2D" parent="."]
+position = Vector2(-1, -35)
+
+[node name="pressEImg" type="Sprite2D" parent="objUi"]
+position = Vector2(29, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_cgf6v")
+
+[node name="Label" type="Label" parent="objUi"]
+offset_left = -40.0
+offset_top = -11.0
+offset_right = 4.0
+offset_bottom = 12.0
+scale = Vector2(1.2400006, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[connection signal="area_exited" from="interactArea" to="." method="_on_interact_area_area_exited"]

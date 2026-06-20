@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://b0ns0si5ofx0w"]
+
+[ext_resource type="Texture2D" uid="uid://kio3kuh0erue" path="res://images/icon.svg" id="1_74bdg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_74bdg"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4ynd"]
+size = Vector2(19.199997, 19.2)
+
+[node name="Sword" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.43134022, 0.43134025, 0.43134025, 1)
+scale = Vector2(0.09740013, 0.103779174)
+texture = ExtResource("1_74bdg")
+
+[node name="Area2DcollidingArea" type="Area2D" parent="."]
+
+[node name="coll" type="CollisionShape2D" parent="Area2DcollidingArea"]
+shape = SubResource("RectangleShape2D_74bdg")
+
+[node name="interactArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="interactArea"]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_e4ynd")

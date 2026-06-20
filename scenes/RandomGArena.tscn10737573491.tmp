@@ -1,0 +1,32 @@
+[gd_scene load_steps=8 format=3 uid="uid://bgqot458f458q"]
+
+[ext_resource type="Script" uid="uid://bguc5vgf2mdbb" path="res://scripts/arena.gd" id="1_prug3"]
+[ext_resource type="PackedScene" uid="uid://b3hmvw8tpflj5" path="res://scenes/room_1.tscn" id="2_cttpc"]
+[ext_resource type="PackedScene" uid="uid://bkg60eg458awx" path="res://scenes/arena_player.tscn" id="3_cttpc"]
+[ext_resource type="Script" uid="uid://tr8o768v48ii" path="res://scenes/weapon_manager.gd" id="4_rir5v"]
+[ext_resource type="PackedScene" uid="uid://clf6g2ctkvd0o" path="res://scenes/melee_weapon.tscn" id="5_slybt"]
+[ext_resource type="PackedScene" uid="uid://cacojtmrfx6bp" path="res://scripts/spear.tscn" id="6_5b8tv"]
+[ext_resource type="PackedScene" uid="uid://c1xhkpm6ln1d6" path="res://scenes/dummy.tscn" id="7_5b8tv"]
+
+[node name="RandomArena" type="Node2D"]
+
+[node name="RoomSpawner" type="Node2D" parent="."]
+script = ExtResource("1_prug3")
+room = ExtResource("2_cttpc")
+
+[node name="ArenaPlayer" parent="RoomSpawner" instance=ExtResource("3_cttpc")]
+position = Vector2(245, 144)
+
+[node name="Camera2D" type="Camera2D" parent="RoomSpawner/ArenaPlayer"]
+position = Vector2(-2, 0)
+zoom = Vector2(1.02, 1.02)
+
+[node name="WeaponManager" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("4_rir5v")
+player = NodePath("../RoomSpawner/ArenaPlayer")
+weapons = Array[PackedScene]([ExtResource("5_slybt"), ExtResource("6_5b8tv"), ExtResource("5_slybt")])
+
+[node name="Dummy" parent="." instance=ExtResource("7_5b8tv")]
+position = Vector2(330, 140.99998)
+
+[editable path="Dummy"]

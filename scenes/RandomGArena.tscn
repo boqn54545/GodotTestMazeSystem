@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=3 uid="uid://bgqot458f458q"]
+
+[ext_resource type="Script" uid="uid://bguc5vgf2mdbb" path="res://scripts/arena.gd" id="1_prug3"]
+[ext_resource type="PackedScene" uid="uid://b3hmvw8tpflj5" path="res://scenes/room_1.tscn" id="2_cttpc"]
+[ext_resource type="PackedScene" uid="uid://bkg60eg458awx" path="res://scenes/arena_player.tscn" id="3_cttpc"]
+[ext_resource type="Script" uid="uid://tr8o768v48ii" path="res://scenes/weapon_manager.gd" id="4_rir5v"]
+[ext_resource type="PackedScene" uid="uid://clf6g2ctkvd0o" path="res://scenes/melee_weapon.tscn" id="5_slybt"]
+[ext_resource type="PackedScene" uid="uid://cacojtmrfx6bp" path="res://scripts/spear.tscn" id="6_5b8tv"]
+[ext_resource type="PackedScene" uid="uid://c1xhkpm6ln1d6" path="res://scenes/dummy.tscn" id="7_5b8tv"]
+[ext_resource type="Script" uid="uid://bufntks28l2ay" path="res://scenes/pause.gd" id="8_ogsho"]
+
+[node name="RandomArena" type="Node2D"]
+
+[node name="RoomSpawner" type="Node2D" parent="."]
+script = ExtResource("1_prug3")
+room = ExtResource("2_cttpc")
+
+[node name="ArenaPlayer" parent="RoomSpawner" instance=ExtResource("3_cttpc")]
+position = Vector2(245, 144)
+
+[node name="Camera2D" type="Camera2D" parent="RoomSpawner/ArenaPlayer"]
+position = Vector2(-2, 0)
+zoom = Vector2(1.02, 1.02)
+
+[node name="WeaponManager" type="Node2D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("4_rir5v")
+player = NodePath("../RoomSpawner/ArenaPlayer")
+weapons = Array[PackedScene]([ExtResource("5_slybt"), ExtResource("6_5b8tv"), ExtResource("5_slybt")])
+
+[node name="Dummy" parent="." instance=ExtResource("7_5b8tv")]
+position = Vector2(330, 140.99998)
+
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 2
+
+[node name="Control" type="Control" parent="PauseLayer"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_ogsho")
+
+[node name="Panel" type="Panel" parent="PauseLayer/Control"]
+visible = false
+layout_mode = 0
+offset_right = 480.0
+offset_bottom = 288.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseLayer/Control/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseLayer/Control/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseLayer/Control/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 16
+
+[node name="Label2" type="Label" parent="PauseLayer/Control/Panel/VBoxContainer"]
+layout_mode = 2
+text = "Press ESC to resume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[editable path="Dummy"]

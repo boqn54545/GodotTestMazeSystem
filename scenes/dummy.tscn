@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://c1xhkpm6ln1d6"]
+
+[ext_resource type="Texture2D" uid="uid://kio3kuh0erue" path="res://images/icon.svg" id="1_k5f3b"]
+[ext_resource type="PackedScene" uid="uid://dklcft6phx56o" path="res://scenes/health_component.tscn" id="2_6m2ry"]
+[ext_resource type="Texture2D" uid="uid://ccw1grpqewxqk" path="res://images/progressBar.png" id="3_6m2ry"]
+[ext_resource type="Script" uid="uid://c08weook0qi0t" path="res://scenes/enemy_ui.gd" id="3_w4gkx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtj52"]
+size = Vector2(26, 96)
+
+[node name="Dummy" type="Node2D"]
+scale = Vector2(0.405, 0.405)
+
+[node name="Sprite2d" type="Sprite2D" parent="." groups=["EntitySprite"]]
+modulate = Color(0.7490196, 0, 0.30588236, 1)
+scale = Vector2(0.2109375, 0.75)
+texture = ExtResource("1_k5f3b")
+
+[node name="HurtBox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("RectangleShape2D_gtj52")
+
+[node name="HealthComponent" parent="." instance=ExtResource("2_6m2ry")]
+position = Vector2(-1, 0)
+
+[node name="EntityUi" type="Node2D" parent="."]
+script = ExtResource("3_w4gkx")
+damageTextColor = Color(0.8, 0, 0, 1)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="EntityUi"]
+modulate = Color(0.96450067, 3.0300002, 0, 1)
+offset_left = -88.88889
+offset_top = 51.851852
+offset_right = 309.1111
+offset_bottom = 99.85185
+scale = Vector2(0.46, 0.21)
+value = 100.0
+texture_progress = ExtResource("3_6m2ry")

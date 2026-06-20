@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ca2686757xgac"]
+
+[ext_resource type="PackedScene" uid="uid://cy556l85egpvs" path="res://scenes/interactable_object.tscn" id="1_tmdkh"]
+[ext_resource type="Script" uid="uid://cctmu4gplk4cp" path="res://scripts/door_interactable.gd" id="2_us2j4"]
+
+[node name="doorInteractable" instance=ExtResource("1_tmdkh")]
+script = ExtResource("2_us2j4")
+
+[node name="pressEImg" parent="objUi" index="0"]
+position = Vector2(27, 1)
+
+[node name="Label" parent="objUi" index="1"]
+offset_left = -39.0
+offset_top = -10.0
+offset_right = 5.0
+offset_bottom = 13.0

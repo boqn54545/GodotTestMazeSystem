@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dv6xlmv55osfr"]
+
+[ext_resource type="PackedScene" uid="uid://bkg60eg458awx" path="res://scenes/arena_player.tscn" id="2_wl4x5"]
+[ext_resource type="PackedScene" uid="uid://c1xhkpm6ln1d6" path="res://scenes/dummy.tscn" id="2_xdvfk"]
+
+[node name="Arena" type="Node2D"]
+position = Vector2(126, 146)
+
+[node name="Dummy" parent="." instance=ExtResource("2_xdvfk")]
+position = Vector2(228, 8)
+
+[node name="ArenaPlayer" parent="." instance=ExtResource("2_wl4x5")]
+
+[editable path="Dummy"]
